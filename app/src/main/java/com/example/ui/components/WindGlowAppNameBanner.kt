@@ -300,27 +300,12 @@ fun WindGlowAppNameBanner(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    // App Emblem Icon Container (Crisp & Sharp, 95% logo fill)
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(RoundedCornerShape(13.dp))
-                            .background(Color.White)
-                            .border(
-                                BorderStroke(
-                                    1.2.dp,
-                                    Color(0xFFFF8C00).copy(alpha = if (isLight) 0.45f else 0.72f)
-                                ),
-                                RoundedCornerShape(13.dp)
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_souq_flow_logo),
-                            contentDescription = "Souq Flow Logo",
-                            modifier = Modifier.size(44.dp)
-                        )
-                    }
+                    // App Emblem Icon (Transparent, no background or border)
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_souq_flow_logo),
+                        contentDescription = "Soug Flow Logo",
+                        modifier = Modifier.size(44.dp)
+                    )
 
                     Spacer(modifier = Modifier.width(12.dp))
 
@@ -328,7 +313,7 @@ fun WindGlowAppNameBanner(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Souq Flow",
+                                text = "Soug Flow",
                                 color = TextPrimary,
                                 fontSize = 21.sp,
                                 fontWeight = FontWeight.ExtraBold,

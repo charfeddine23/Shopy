@@ -10,7 +10,6 @@ import com.example.data.model.PriceHistory
 import com.example.data.model.ShoppingItem
 import com.example.data.model.SpendingRecord
 import com.example.data.repository.ShoppingRepository
-import com.example.ui.components.SingleFingerPullUpDetector
 import com.example.ui.components.TwoFingerSwipeDetector
 import com.example.ui.components.TwoFingerSwipeDirection
 import com.example.ui.viewmodel.ShoppingViewModel
@@ -264,32 +263,6 @@ class ExampleUnitTest {
             fallbackStatusBarTopPx = 96
         )
         assertEquals(148, cutoutTop)
-    }
-
-    @Test
-    fun testSingleFingerPullUpDetector() {
-        val slop = 18f
-        // Straight up and slight <=14 deg deviation pass
-        assertTrue(SingleFingerPullUpDetector.isDominantUpwardDrag(dx = 12f, dy = -60f, touchSlopPx = slop))
-        // Diagonal (~22 deg) must NOT trigger strict pull-up
-        assertFalse(SingleFingerPullUpDetector.isDominantUpwardDrag(dx = 25f, dy = -60f, touchSlopPx = slop))
-        assertFalse(SingleFingerPullUpDetector.isDominantUpwardDrag(dx = 0f, dy = -10f, touchSlopPx = slop))
-        assertFalse(SingleFingerPullUpDetector.isDominantUpwardDrag(dx = 0f, dy = 60f, touchSlopPx = slop))
-        assertFalse(SingleFingerPullUpDetector.isDominantUpwardDrag(dx = 90f, dy = -60f, touchSlopPx = slop))
-
-        assertTrue(SingleFingerPullUpDetector.isAbandonedForOtherGesture(dx = 5f, dy = 50f, touchSlopPx = slop))
-        assertTrue(SingleFingerPullUpDetector.isAbandonedForOtherGesture(dx = 60f, dy = -30f, touchSlopPx = slop))
-        assertTrue(SingleFingerPullUpDetector.isAbandonedForOtherGesture(dx = 25f, dy = -60f, touchSlopPx = slop))
-        assertFalse(SingleFingerPullUpDetector.isAbandonedForOtherGesture(dx = 10f, dy = -60f, touchSlopPx = slop))
-
-        assertFalse(SingleFingerPullUpDetector.isTriggerThresholdReached(dx = 0f, dy = -80f, thresholdPx = 120f))
-        assertFalse(SingleFingerPullUpDetector.isTriggerThresholdReached(dx = 45f, dy = -130f, thresholdPx = 120f))
-        assertTrue(SingleFingerPullUpDetector.isTriggerThresholdReached(dx = 15f, dy = -120f, thresholdPx = 120f))
-        assertTrue(SingleFingerPullUpDetector.isTriggerThresholdReached(dx = 0f, dy = -180f, thresholdPx = 120f))
-
-        assertEquals(0f, SingleFingerPullUpDetector.computeVisualPullOffsetPx(dy = 40f, maxVisualPullPx = 90f), 0.01f)
-        assertEquals(42f, SingleFingerPullUpDetector.computeVisualPullOffsetPx(dy = -100f, maxVisualPullPx = 90f), 0.01f)
-        assertEquals(90f, SingleFingerPullUpDetector.computeVisualPullOffsetPx(dy = -350f, maxVisualPullPx = 90f), 0.01f)
     }
 
     @Test

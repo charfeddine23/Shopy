@@ -497,7 +497,7 @@ fun SettingsScreen(
                 lastBackupDate = lastBackupDate,
                 onDismiss = { showDriveDialog = false },
                 onBackup = {
-                    createDocLauncher.launch("SouqFlow_Backup_${System.currentTimeMillis()}.json")
+                    createDocLauncher.launch("SougFlow_Backup_${System.currentTimeMillis()}.json")
                 },
                 onRestore = {
                     openDocLauncher.launch(arrayOf("application/json", "text/*", "*/*"))
@@ -1213,7 +1213,7 @@ private fun DeveloperInfoSection(isArabic: Boolean) {
                         }
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Souq Flow Official",
+                            text = "Soug Flow Official",
                             color = if (isLight) CyanTintText else ElectricCyan.copy(alpha = 0.85f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
@@ -1250,7 +1250,7 @@ private fun DeveloperInfoSection(isArabic: Boolean) {
             ) {
                 DeveloperInfoMicroCard(
                     title = if (isArabic) "التطبيق" else "App",
-                    value = "Souq Flow",
+                    value = "Soug Flow",
                     modifier = Modifier.weight(1f)
                 )
                 DeveloperInfoMicroCard(

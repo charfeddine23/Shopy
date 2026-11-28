@@ -2,13 +2,8 @@ package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -91,7 +86,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -109,7 +103,6 @@ import com.example.ui.components.AppleLiquidGlassTopBarLayout
 import com.example.ui.components.GlowingActionButton
 import com.example.ui.components.LiquidGlassCard
 import com.example.ui.components.LiquidSheetShape
-import com.example.ui.components.PullUpGestureState
 import com.example.ui.components.ShopyDialog
 import com.example.ui.components.SouqSectionHeader
 import com.example.ui.components.SwipeToDeleteContainer
@@ -117,7 +110,6 @@ import com.example.ui.components.WindGlowAppNameBanner
 import com.example.ui.components.disableParentPagerSwipe
 import com.example.ui.components.horizontalFadingEdge
 import com.example.ui.components.liquidWindowContainerColor
-import com.example.ui.components.singleFingerPullUpToAdd
 import com.example.ui.theme.BackgroundLight
 import com.example.ui.theme.CheckedGreen
 import com.example.ui.theme.CyanTintBg
@@ -1262,47 +1254,13 @@ private fun EmptyListCard(
     onAddItem: () -> Unit
 ) {
     val isLight = MaterialTheme.colorScheme.background == BackgroundLight
-    val haptic = LocalHapticFeedback.current
-    var pullState by remember { mutableStateOf(PullUpGestureState()) }
-    val animatedPullPx by animateFloatAsState(
-        targetValue = if (pullState.isDragging) pullState.pullOffsetPx else 0f,
-        animationSpec = if (pullState.isDragging) {
-            spring(stiffness = Spring.StiffnessHigh)
-        } else {
-            spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)
-        },
-        label = "empty_list_pull_up_offset"
-    )
-    val hintTransition = rememberInfiniteTransition(label = "pull_up_hint")
-    val arrowNudgeDp by hintTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = -4f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 850, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "pull_up_arrow_nudge"
-    )
 
     LiquidGlassCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp)
-            .singleFingerPullUpToAdd(
-                enabled = !hasSearchFilter,
-                onStateChanged = { pullState = it },
-                onThresholdReachedHaptic = {
-                    try {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    } catch (_: Exception) {}
-                },
-                onTriggered = onAddItem
-            )
-            .graphicsLayer {
-                translationY = -animatedPullPx
-            }
             .testTag("empty_shopping_list_card"),
-        glowColor = if (pullState.isThresholdReached) EmeraldSavings else ElectricCyan
+        glowColor = ElectricCyan
     ) {
         Column(
             modifier = Modifier
@@ -1310,7 +1268,7 @@ private fun EmptyListCard(
                 .padding(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            val emblemColor = if (pullState.isThresholdReached) EmeraldSavings else if (isLight) CyanTintText else ElectricCyan
+            val emblemColor = if (isLight) CyanTintText else ElectricCyan
             Box(
                 modifier = Modifier
                     .size(76.dp)
@@ -1344,46 +1302,27 @@ private fun EmptyListCard(
                 text = when {
                     hasSearchFilter && isArabic -> "جرّب كلمة بحث أخرى أو امسح التصفية"
                     hasSearchFilter -> "Try another keyword or clear the active filter"
-                    isArabic -> "اسحب للأعلى بإصبع واحد لإضافة المنتجات أو اختر من الأساسيات أعلاه"
-                    else -> "Pull up with one finger to add items or tap an essential above"
+                    isArabic -> "أضف منتجات جديدة إلى قائمتك أو اختر من الأساسيات أعلاه"
+                    else -> "Add items to your list or tap an essential above"
                 },
                 color = TextSecondary,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(18.dp))
-            if (!hasSearchFilter) {
-                Icon(
-                    imageVector = Icons.Default.KeyboardArrowUp,
-                    contentDescription = null,
-                    tint = if (pullState.isThresholdReached) EmeraldSavings else ElectricCyan,
-                    modifier = Modifier
-                        .size(22.dp)
-                        .graphicsLayer {
-                            translationY = if (pullState.isDragging) {
-                                (-pullState.progress * 6f).dp.toPx()
-                            } else {
-                                arrowNudgeDp.dp.toPx()
-                            }
-                        }
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-            }
             GlowingActionButton(
                 text = when {
                     hasSearchFilter && isArabic -> "مسح البحث"
                     hasSearchFilter -> "Clear Filter"
-                    pullState.isThresholdReached && isArabic -> "أفلت لإضافة المنتجات"
-                    pullState.isThresholdReached -> "Release to add items"
-                    isArabic -> "اسحب للأعلى لإضافة المنتجات"
-                    else -> "Pull up to add items"
+                    isArabic -> "إضافة منتجات"
+                    else -> "Add Items"
                 },
-                icon = if (hasSearchFilter) Icons.Default.Clear else Icons.Default.KeyboardArrowUp,
+                icon = if (hasSearchFilter) Icons.Default.Clear else Icons.Default.Add,
                 onClick = {
                     if (hasSearchFilter) onClearFilter() else onAddItem()
                 },
-                color = if (pullState.isThresholdReached) EmeraldSavings else ElectricCyan,
-                modifier = Modifier.testTag("pull_up_add_items_button")
+                color = ElectricCyan,
+                modifier = Modifier.testTag("empty_add_items_button")
             )
         }
     }

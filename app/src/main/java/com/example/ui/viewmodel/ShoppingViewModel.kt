@@ -690,7 +690,7 @@ class ShoppingViewModel(
     // Google Drive Backup / JSON snapshot generator
     fun generateGoogleDriveBackupPayload(): String {
         val root = JSONObject()
-        root.put("app", "Souq Flow")
+        root.put("app", "Soug Flow")
         root.put("version", APP_VERSION)
         root.put("timestamp", System.currentTimeMillis())
         root.put("budgetLimit", _budgetLimitDzd.value)

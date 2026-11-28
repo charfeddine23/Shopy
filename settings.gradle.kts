@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Souq Flow"
+rootProject.name = "Soug Flow"
 
 include(":app")
