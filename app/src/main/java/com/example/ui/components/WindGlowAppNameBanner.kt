@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.theme.BackgroundLight
-import com.example.ui.theme.CyanTintBg
 import com.example.ui.theme.CyanTintBorder
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.EmeraldSavings
@@ -301,18 +300,16 @@ fun WindGlowAppNameBanner(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
-                    // App Emblem Icon Container (Crisp & Sharp)
+                    // App Emblem Icon Container (Crisp & Sharp, 95% logo fill)
                     Box(
                         modifier = Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(13.dp))
-                            .background(
-                                if (isLight) CyanTintBg else Color(0x3300E5FF)
-                            )
+                            .background(Color.White)
                             .border(
                                 BorderStroke(
                                     1.2.dp,
-                                    if (isLight) CyanTintBorder else ElectricCyan.copy(alpha = 0.6f)
+                                    Color(0xFFFF8C00).copy(alpha = if (isLight) 0.45f else 0.72f)
                                 ),
                                 RoundedCornerShape(13.dp)
                             ),
@@ -321,7 +318,7 @@ fun WindGlowAppNameBanner(
                         Image(
                             painter = painterResource(id = R.drawable.ic_souq_flow_logo),
                             contentDescription = "Souq Flow Logo",
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(44.dp)
                         )
                     }
 
